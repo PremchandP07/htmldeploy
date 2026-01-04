@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Simple Responsive Page</title>
+	<style>
+		:root{--accent:#0b74de;--bg:#f7f9fc;--muted:#6b7280}
+		*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#111}
+		header{background:#fff;border-bottom:1px solid #e6e9ef;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+		.brand{font-weight:700;color:var(--accent)}
+		nav{display:flex;gap:12px}
+		nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:6px}
+		nav a:hover{background:#f1f5f9;color:#111}
+		.container{max-width:960px;margin:28px auto;padding:0 20px}
+		.hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+		.hero h1{margin:0;font-size:1.9rem}
+		.hero p{margin:0;color:var(--muted)}
+		.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+		.card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(12,18,28,0.06)}
+		footer{margin:40px 0 20px;color:var(--muted);text-align:center}
+		.btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}
+		@media(min-width:720px){.hero{grid-template-columns:1fr 360px}}
+		form input,form textarea{width:100%;padding:10px;border:1px solid #e6e9ef;border-radius:8px;margin-top:8px}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="brand">MySite</div>
+		<nav>
+			<a href="#">Home</a>
+			<a href="#features">Features</a>
+			<a href="#contact">Contact</a>
+		</nav>
+	</header>
+
+	<main class="container">
+		<section class="hero">
+			<div>
+				<h1>Simple, fast, and responsive HTML starter</h1>
+				<p>Lightweight template to kickstart small projects, demos, or prototypes.</p>
+				<p style="margin-top:12px"><a class="btn" href="#contact">Get in touch</a></p>
+				<div class="card-grid" style="margin-top:20px">
+					<div class="card">
+						<h3>Lightweight</h3>
+						<p style="color:var(--muted);margin-top:6px">Minimal CSS, no build step required.</p>
+					</div>
+					<div class="card">
+						<h3>Responsive</h3>
+						<p style="color:var(--muted);margin-top:6px">Mobile-first grid that adapts to any screen.</p>
+					</div>
+					<div class="card">
+						<h3>Customizable</h3>
+						<p style="color:var(--muted);margin-top:6px">Tweak variables and styles to fit your brand.</p>
+					</div>
+				</div>
+			</div>
+
+			<aside class="card">
+				<h3>Quick contact</h3>
+				<form id="contact" onsubmit="submitForm(event)">
+					<label for="name">Name</label>
+					<input id="name" name="name" required>
+					<label for="email">Email</label>
+					<input id="email" name="email" type="email" required>
+					<label for="message">Message</label>
+					<textarea id="message" name="message" rows="4" required></textarea>
+					<div style="margin-top:10px;text-align:right"><button class="btn" type="submit">Send</button></div>
+				</form>
+				<div id="status" style="display:none;margin-top:10px;color:green">Message sent. Thanks!</div>
+			</aside>
+		</section>
+
+		<section style="margin-top:28px">
+			<h2 id="features">Features</h2>
+			<p style="color:var(--muted)">This template includes a header, simple responsive layout, cards, and a contact form with basic client-side handling.</p>
+		</section>
+	</main>
+
+	<footer>
+		© <span id="year"></span> MySite — Built with plain HTML + CSS
+	</footer>
+
+	<script>
+		document.getElementById('year').textContent = new Date().getFullYear();
+		function submitForm(e){
+			e.preventDefault();
+			document.getElementById('status').style.display = 'block';
+			e.target.reset();
+			setTimeout(()=>document.getElementById('status').style.display='none',3000);
+		}
+	</script>
+</body>
+</html>
+
